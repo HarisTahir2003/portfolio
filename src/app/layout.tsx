@@ -23,7 +23,7 @@ const display = Fraunces({
   axes: ["opsz"],
 });
 
-const SITE_URL = "https://portfolio-wheat-sigma-73.vercel.app";
+const SITE_URL = "https://haristahirrana.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

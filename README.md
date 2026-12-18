@@ -3,7 +3,7 @@
 Personal site for Haris Tahir Rana, software & AI engineer: experience, projects, skills,
 education and a downloadable résumé on a single page.
 
-Live: <https://portfolio-wheat-sigma-73.vercel.app>
+Live: <https://haristahirrana.vercel.app>
 
 ## Sections
 
