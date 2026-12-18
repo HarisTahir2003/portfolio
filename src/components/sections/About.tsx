@@ -124,23 +124,7 @@ export default function About() {
                       className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
                     >
                       <Download size={16} />
-                      Full CV
-                    </a>
-                    <a
-                      href={profile.resumeAiUrl}
-                      download
-                      className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent"
-                    >
-                      <Download size={16} />
-                      AI Engineer
-                    </a>
-                    <a
-                      href={profile.resumeSweUrl}
-                      download
-                      className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent"
-                    >
-                      <Download size={16} />
-                      Software Engineer
+                      Download
                     </a>
                     <button
                       onClick={() => setCvOpen(false)}
