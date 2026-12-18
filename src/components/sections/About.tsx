@@ -117,11 +117,19 @@ export default function About() {
                     <FileText size={20} className="text-accent" />
                     Curriculum Vitae
                   </h3>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-end gap-2">
                     <a
                       href={profile.resumeUrl}
                       download
                       className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
+                    >
+                      <Download size={16} />
+                      Full CV
+                    </a>
+                    <a
+                      href={profile.resumeAiUrl}
+                      download
+                      className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent"
                     >
                       <Download size={16} />
                       AI Engineer

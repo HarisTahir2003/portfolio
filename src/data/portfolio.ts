@@ -35,7 +35,10 @@ export type Profile = {
   location: string;
   education: string;
   email: string;
+  /** overall CV (default preview/download) */
   resumeUrl: string;
+  /** AI Engineer variant of the résumé */
+  resumeAiUrl: string;
   /** Software Engineer variant of the résumé */
   resumeSweUrl: string;
   /** full rectangular photo (used as fallback) */
@@ -144,7 +147,8 @@ export const profile: Profile = {
   location: "Lahore, Pakistan",
   education: "BSc Computer Science (AI), LUMS 2026",
   email: "haristahirrana@gmail.com",
-  resumeUrl: "/Haris_Tahir_Rana_CV_AI_Engineer.pdf",
+  resumeUrl: "/Haris_Tahir_Rana_CV.pdf",
+  resumeAiUrl: "/Haris_Tahir_Rana_CV_AI_Engineer.pdf",
   resumeSweUrl: "/Haris_Tahir_Rana_CV_Software_Engineer.pdf",
   photo: "/img.webp",
   // Transparent cut-out PNG for the ProfileCard. Falls back to `photo` until added.
