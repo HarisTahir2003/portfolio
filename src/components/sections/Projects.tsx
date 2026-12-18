@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
   Github,
+  ExternalLink,
   FileText,
   ChevronLeft,
   ChevronRight,
@@ -238,7 +239,19 @@ export default function Projects() {
                 )}
 
                 {/* CTA */}
-                <div className="mt-8 border-t border-border pt-6">
+                {(selectedProject.githubUrl || selectedProject.liveUrl) && (
+                <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
+                  {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-bg transition-colors hover:bg-accent-bright"
+                  >
+                    <ExternalLink size={18} /> Live Site
+                  </a>
+                  )}
+                  {selectedProject.githubUrl && (
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
@@ -247,7 +260,9 @@ export default function Projects() {
                   >
                     <Github size={18} /> View Source
                   </a>
+                  )}
                 </div>
+                )}
               </div>
             </motion.div>
           </motion.div>

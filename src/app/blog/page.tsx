@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  if (blogPosts.length === 0) notFound();
   return (
     <main className="min-h-screen px-6 pb-20 pt-32">
       <div className="mx-auto max-w-3xl">

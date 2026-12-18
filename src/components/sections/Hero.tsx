@@ -125,13 +125,12 @@ COMMIT;`,
     className: "right-6 top-28 md:right-16 lg:right-24",
   },
   {
-    code: `const completion = await openai.chat.completions.create({
-  model: "gpt-4o",
-  temperature: 0.1,
-  messages: [
-    { role: "system", content: "Extract structured data." },
-    { role: "user", content: docText }
-  ]
+    code: `const msg = await anthropic.messages.create({
+  model: "claude-sonnet-4-5",
+  max_tokens: 1024,
+  tools: [certificateSchema],
+  tool_choice: { type: "tool", name: "extract" },
+  messages: [{ role: "user", content: docText }]
 });`,
     className: "right-4 bottom-40 md:right-20 lg:right-28",
   },

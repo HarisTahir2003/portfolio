@@ -1,28 +1,22 @@
 # Portfolio
 
-Personal site for Haris Tahir Rana. Projects, experience, skills, writing and a
-downloadable resume, fronted by an interactive terminal where visitors type commands
-to move around the site.
+Personal site for Haris Tahir Rana, software & AI engineer: experience, projects, skills,
+education and a downloadable résumé on a single page.
 
 Live: <https://portfolio-wheat-sigma-73.vercel.app>
 
-## Pages
+## Sections
 
-| Route | Contents |
-| --- | --- |
-| `/` | Terminal interface and introduction |
-| `/projects` | Project cards with stacks and links |
-| `/experience` | Roles and what was built |
-| `/skills` | Technologies, grouped |
-| `/blog` | Writing |
-| `/contact` | Contact form |
+The home page scrolls through About, Experience, Education, Projects, Skills and Contact.
+`/about`, `/experience`, `/projects`, `/skills` and `/contact` redirect to those anchors.
+Each project opens a detail view with screenshots, reports and links.
 
 ## Stack
 
-Next.js App Router and TypeScript. The 3D scene runs on Three.js through React Three
-Fiber and Drei, with Framer Motion for transitions and Simple Icons for the tech
-marquee. Content is centralised in `src/data/portfolio.ts`. Project reports and the
-resume are served as PDFs from `public/`. Deployed on Vercel.
+Next.js App Router and TypeScript, styled with Tailwind. The background scene runs on Three.js
+through React Three Fiber and Drei, with Framer Motion for transitions and Simple Icons for the
+tech marquee. All content lives in `src/data/portfolio.ts`. Project reports and the résumés are
+served as PDFs from `public/`. Deployed on Vercel.
 
 ## Getting started
 

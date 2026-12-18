@@ -36,6 +36,8 @@ export type Profile = {
   education: string;
   email: string;
   resumeUrl: string;
+  /** Software Engineer variant of the résumé */
+  resumeSweUrl: string;
   /** full rectangular photo (used as fallback) */
   photo: string;
   /** transparent background-removed cut-out for the ProfileCard */
@@ -91,6 +93,8 @@ export type Project = {
   details: ProjectDetails;
   tags: string[];
   githubUrl: string;
+  /** optional live product / demo URL */
+  liveUrl?: string;
   /** paths relative to /public, e.g. "/healthsync-1.webp" */
   images: string[];
   pdfs: { name: string; url: string }[];
@@ -135,20 +139,22 @@ export type BlogPost = {
 
 export const profile: Profile = {
   name: "Haris Tahir Rana",
-  title: "Software Engineer & AI Automation Expert",
-  tagline: "I build scalable web applications and practical AI pipelines that solve complex operational bottlenecks for businesses.",
+  title: "Software & AI Engineer",
+  tagline: "I build full-stack products with AI inside them: LLM and RAG systems, machine learning models, and the web apps that put them in front of users.",
   location: "Lahore, Pakistan",
-  education: "Co-Founder & COO @ Arthus Systems",
+  education: "BSc Computer Science (AI), LUMS 2026",
   email: "haristahirrana@gmail.com",
-  resumeUrl: "/Haris_Resume.pdf",
+  resumeUrl: "/Haris_Tahir_Rana_CV_AI_Engineer.pdf",
+  resumeSweUrl: "/Haris_Tahir_Rana_CV_Software_Engineer.pdf",
   photo: "/img.webp",
   // Transparent cut-out PNG for the ProfileCard. Falls back to `photo` until added.
   avatar: "/avatar.webp",
   shortBio:
-    "Co-Founder & COO at Arthus Systems, specializing in Custom Software Engineering and AI Automation.",
+    "Software & AI engineer (LUMS CS, AI specialization). I build LLM and RAG systems, machine learning models and the full-stack products around them.",
   longBio: [
-    "I'm Haris, a Software Engineer and AI Automation Expert. As the Co-Founder and COO of Arthus Systems, I design system logic, write core code, and build practical AI tools that save teams hours of manual work.",
-    "My work spans full-stack software delivery, practical AI pipelines, and in-house SaaS products. From crafting end-to-end inventory management systems to building intelligent NLP pipelines, I focus on building things that are fast, secure, and genuinely useful for businesses.",
+    "I'm Haris, a software and AI engineer. I graduated from LUMS in June 2026 with a BSc (Hons.) in Computer Science, specializing in Artificial Intelligence, with High Merit.",
+    "My work sits where models meet products: a RAG system over SEC filings with an evaluation suite gated in CI, a multi-tenant compliance SaaS that reads insurance certificates with an LLM, an inventory platform that replaced a manufacturer's spreadsheets, and clinical machine learning for speech and chest X-rays.",
+    "I care about measuring things honestly and building systems that hold up in production: integrity enforced in the database, real test suites, and evaluations that catch regressions before users do.",
     "Outside of work, I enjoy playing tennis and cricket, reading history and poetry, and tinkering with new technologies.",
   ],
   social: [
@@ -179,11 +185,12 @@ export const educations: Education[] = [
     institution: "Lahore University of Management Sciences",
     location: "Lahore, Pakistan",
     degree: "BSc (Hons.) in Computer Science (Artificial Intelligence Specialization)",
-    duration: "Aug 2022 – Jul 2026",
+    duration: "Aug 2022 – Jun 2026",
     gpa: "3.37/4.0",
     featured: true,
     details: [
-      "Relevant Courses: Data Mining, Data Science, Databases, Deep Learning, Generative AI, NLP, Software Engineering"
+      "Graduated with High Merit; Dean's Honour List (Fall 2024, Spring 2025)",
+      "Relevant Courses: Deep Learning, Generative AI, NLP, Machine Learning, Data Mining, Data Science, Databases, Software Engineering",
     ]
   },
   {
@@ -212,31 +219,31 @@ export const educations: Education[] = [
 
 export const experiences: Experience[] = [
   {
-    role: "Co-Founder & Chief Operating Officer",
-    company: "Arthus Systems",
-    duration: "Feb 2026 – Present",
-    location: "Hybrid / Lahore, Pakistan",
+    role: "Full-Stack Software Engineer (Contract)",
+    company: "Power Zone",
+    duration: "Apr 2026 – Aug 2026",
+    location: "Remote / Lahore, Pakistan",
     featured: true,
     summary:
-      "We launched Arthus Systems to build software and automation that actually work, without any unnecessary overhead. As a technical co-founder, my daily focus is straightforward: I design the system logic and write the core code alongside our small team to ensure everything we ship is fast, secure, and actually useful. Our studio splits its focus between three main areas:",
+      "Replaced a legacy spreadsheet-based inventory process with an end-to-end platform for an enterprise diesel generator manufacturer.",
     description: [
-      "Custom Software Engineering: Designing and creating reliable web apps, database architectures, and internal dashboards to help businesses manage their workflows and operations cleanly.",
-      "Practical Automation: Building AI pipelines that take over repetitive manual tasks to save teams hours of manual entry.",
-      "In-House SaaS Products: Developing and launching our own software platforms to solve common business bottlenecks and make specialized tools accessible to everyone.",
-      "Every project we take on gets our full focus. We don't use middle managers or sales reps, meaning our clients work directly with the engineers building their products from day one.",
+      "Cut client-reported inventory mismatches by over 98% by designing and deploying an end-to-end inventory platform in Next.js and TypeScript, covering shipment creation, factory receiving, engine and alternator coupling, order fulfillment and stock adjustments.",
+      "Guaranteed accurate stock under simultaneous edits with a derived stock model on atomic PostgreSQL functions, using row-level and advisory locking with post-write balance guards rather than application-layer checks.",
+      "Ran two months in production with zero data-integrity incidents by enforcing role-based access control across all 8 modules inside PostgreSQL (row-level security, server-side authentication guards and session revocation).",
+      "Gave the client one-click visibility into stock position with a real-time dashboard and CSV/Excel export.",
     ],
   },
   {
     role: "Machine Learning Engineer",
-    company: "clapp trust",
+    company: "CLAPP Trust (Cleft Lip & Palate Association of Pakistan)",
     duration: "Feb 2026 – May 2026",
     location: "Remote / Lahore, Pakistan",
     summary:
-      "Worked with a colleague and collaborated with Clapp Hospital to develop an automated speech diagnosis system designed to classify hypernasal and normal speech patterns.",
+      "Built an automated speech-diagnosis system with one colleague, working with the clinical team, to classify hypernasal versus normal speech in pediatric patients.",
     description: [
-      "Data Engineering: Processed and structured a dataset of 500 speech samples, applying speaker diarization and K-Nearest Neighbors algorithms to cleanly segment and isolate relevant speech characteristics.",
-      "Model Development: Built and evaluated dual machine learning pipelines, training both a Convolutional Neural Network architecture and an XGBoost classifier to differentiate between normal and hypernasal audio inputs.",
-      "Optimization and Selection: Deployed the XGBoost model as the final production solution, selecting it over the deep learning framework due to its lightweight profile, low inference latency, and novelty in this domain.",
+      "Produced the training dataset by isolating 5,349 clean pediatric speech segments from 352 minutes of raw clinic audio, using speaker diarization to strip adult assessor voices.",
+      "Extracted 45 acoustic features, refined to 30 diagnostic markers, for a 91.16% baseline under patient-level cross-validation that prevents leakage between training and test patients.",
+      "Reached 96.97% accuracy, with 98.08% sensitivity and 95.74% specificity on 99 held-out patients, by choosing XGBoost over a deep learning alternative for interpretability on a constrained dataset and aggregating each patient's segments by majority vote.",
     ],
   },
   {
@@ -245,51 +252,37 @@ export const experiences: Experience[] = [
     duration: "Jan 2026 – May 2026",
     location: "On-Site / Lahore, Pakistan",
     summary:
-      "Served as the Teaching Assistant for the \"Introduction to Arabic Language\" course. Managed core administrative operations and supported student learning throughout the course.",
+      "Served as the Teaching Assistant for the \"Introduction to Arabic Language\" course.",
     description: [
-      "Student Support: Held dedicated office hours to provide direct academic assistance, clarify course concepts, and help students improve their performance.",
-      "Course Administration & Exam Logistics: Managed daily attendance and participation tracking for the student cohort while coordinating midterms and finals, including invigilation and logistics",
-      "Academic Evaluation: Assessed and marked regular assignments, providing constructive feedback to assist students with foundational vocabulary and grammar concepts.",
+      "Supported a 25-student cohort with 2 hours of office hours every week across a 10-week term.",
+      "Graded 5 assignment sets with written feedback on foundational vocabulary and grammar.",
+      "Tracked attendance and participation, and coordinated and invigilated midterms and finals.",
     ],
   },
   {
-    role: "Deep Learning and Medical Imaging Researcher",
-    company: "Computer Vision & Graphics Lab",
-    duration: "Feb 2025 – Jun 2025",
-    location: "Hybrid / Lahore, Pakistan",
-    summary:
-      "Led a two-person research team to develop an automated pipeline for Tuberculosis (TB) detection from chest X-rays. The project focused on improving diagnostic accuracy and interpretability by combining state-of-the-art CNN-based segmentation with hybrid classification architectures.",
-    description: [
-      "Data Engineering: Curated and preprocessed a robust dataset of 10,000+ chest X-ray images from multiple public repositories to ensure model generalizability across diverse patient demographics.",
-      "Architectural Design: Engineered a dual-phase pipeline utilizing UNet++ for precise lung segmentation and SEResNet50/Swin Transformers for classification, achieving a peak accuracy of 99% and a 96% Dice coefficient.",
-      "Explainable AI (XAI): Integrated GradCAM++ visualizations to provide heatmaps of infected regions, enhancing model interpretability and clinical trust for medical practitioners.",
-      "Academic Documentation: Authored a comprehensive research paper detailing the methodology and evaluation metrics, including IoU, F1-score, and sensitivity.",
-    ],
-  },
-  {
-    role: "Full Stack Web Development Intern",
+    role: "Full-Stack Web Development Intern",
     company: "Rozee",
     duration: "Jul 2024 – Aug 2024",
     location: "On-Site / Lahore, Pakistan",
     summary:
-      "Focused on enhancing platform accessibility by developing AI-driven, automated CV-building solutions. My work centered on creating inclusive tools for users with varying literacy levels utilizing voice-processing technologies.",
+      "Built accessibility-focused CV creation tools at Rozee.pk, Pakistan's largest careers site with 10M+ registered professionals.",
     description: [
-      "Inclusive Product Development: Engineered a voice-enabled WhatsApp bot using Node.js and JavaScript that guides users through CV creation by asking questions via voice and processing multilingual responses.",
-      "AI Implementation: Integrated OpenAI and Azure Speech APIs to provide real-time voice-to-text and language translation, directly enabling job market access for users with limited literacy.",
-      "Full-Stack Integration: Developed a text-based chatbot CV builder using Laravel (PHP) to streamline the resume creation process for the general user base.",
+      "Built the company's first voice-enabled WhatsApp bot prototype in Node.js, guiding users with limited literacy through CV creation entirely by voice.",
+      "Integrated OpenAI Whisper and Azure Speech for real-time multilingual transcription and translation in the bot's response loop.",
+      "Developed a second, text-messaging CV builder inside Rozee.pk's Laravel (PHP) platform. Both prototypes were carried into production after the internship.",
     ],
   },
   {
     role: "Research Analyst — Public Policy & Finance",
     company: "FINTRA (LUMS Finance Society)",
-    duration: "Sep 2023 – Jun 2024",
+    duration: "Sep 2023 – May 2024",
     location: "Hybrid / Lahore, Pakistan",
     summary:
-      "Conducted deep-dive economic research and policy analysis focused on national social welfare initiatives. My work involved evaluating the intersection of financial technology and government-mandated programs to drive economic inclusion and data-driven governance.",
+      "Economic research and policy analysis on national social welfare initiatives.",
     description: [
-      "Policy Analysis: Authored a featured research article in Bottomline magazine analyzing Pakistan's Ehsaas program, evaluating its macro-economic impact, financial inclusion mechanisms, and overall effectiveness in poverty alleviation.",
-      "Comparative Benchmarking: Performed a comparative policy assessment by benchmarking local initiatives against global social protection models, such as Brazil's Bolsa Família, to identify scalability challenges and structural limitations.",
-      "FinTech Evaluation: Assessed the efficacy of biometric verification and digital payment systems in reducing fiscal leakages, presenting data-driven insights on how cashless systems improve transparency in public spending.",
+      "Published \"How Can the Ehsaas Program Be a Financial Revolution for the Masses of Pakistan?\" in Bottomline, FINTRA-LUMS's annual finance magazine, analyzing the program's economic impact and financial inclusion mechanisms.",
+      "Benchmarked Pakistan's social protection initiatives against global models such as Brazil's Bolsa Família to identify scalability limits and structural gaps.",
+      "Assessed how biometric verification and digital payment systems reduce fiscal leakage in public spending.",
     ],
   },
   {
@@ -298,21 +291,12 @@ export const experiences: Experience[] = [
     duration: "Jul 2021 – Aug 2021",
     location: "Remote / Lahore, Pakistan",
     summary:
-      "Participated in a remote program focused on addressing Pakistan's environmental crises through innovative business modeling. The program emphasized the translation of global sustainability standards into practical, localized solutions for resource management and reforestation.",
+      "Remote program on translating global sustainability standards into practical, localized solutions for resource management and reforestation.",
     description: [
-      "Environmental Gap Analysis: Researched and analyzed Pakistan's low forest cover and deforestation rates, identifying the socio-economic drivers behind environmental degradation to inform strategic planning.",
-      "Sustainable Business Innovation: Authored and presented a comprehensive business model proposal focused on the distribution of fast-growing, resource-efficient seeds to accelerate nationwide forest regeneration.",
+      "Researched the socio-economic drivers behind Pakistan's low forest cover and deforestation rates.",
+      "Authored and presented a business model proposal for distributing fast-growing, resource-efficient seeds to accelerate forest regeneration.",
     ],
   },
-
-  // TODO: add more experiences here ↓ (copy the shape above)
-  // {
-  //   role: "",
-  //   company: "",
-  //   duration: "",
-  //   location: "",
-  //   description: ["", ""],
-  // },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -329,81 +313,214 @@ export const projectCategories: ("All" | ProjectCategory)[] = [
 export const projects: Project[] = [
   {
     category: "Software Engineering",
-    title: "Company Management System",
+    title: "CertGuard — Insurance Compliance SaaS",
     description:
-      "An end-to-end CRM and business operations platform with automated lead capture.",
+      "Multi-tenant SaaS that reads insurance certificates with an LLM and tracks vendor compliance.",
     details: {
       overview:
-        "Designed and engineered a modular, end-to-end CRM and business operations platform for Arthus Systems, integrated with a custom web scraping extension to automate lead capture, cold outreach, double-entry accounting, and project management.",
+        "A multi-tenant, multi-vendor SaaS that automates certificate-of-insurance compliance for property managers and general contractors across 18 capabilities: it reads each certificate, checks it against contract requirements, flags suspected forgeries and chases vendors before their cover lapses.",
       contributions: [
         {
-          title: "Browser-to-CRM Lead Ingestion",
+          title: "Structured LLM Extraction",
           content:
-            "Developed a Manifest V3 Chrome extension utilizing network response interception and DOM scraping to capture leads directly from lead generation tools and instantly sync them into a centralized CRM with dynamic audience segmentation.",
+            "Reads each ACORD certificate with the Claude API under a forced-tool schema, so every extraction returns structured data rather than free text that has to be parsed downstream.",
         },
         {
-          title: "Automated Outreach & Email",
+          title: "Compliance Engine",
           content:
-            "Built a two-way email system (IMAP/SMTP) using Claude AI to personalize cold outreach messages, featuring throttled sending queues and scheduling to prevent damage to the domain.",
+            "Judges each certificate against organisation-, project- or party-level requirements, flags suspected forgeries, and chases vendors automatically before cover lapses.",
         },
         {
-          title: "Automated Double-Entry Accounting",
+          title: "Tenant Isolation",
           content:
-            "Built a financial module featuring automated ledger postings and Claude Vision-powered receipt parsing to instantly generate core statements like trial balances, income statements, and balance sheets, as well as track expenses and revenue.",
+            "Isolates tenants in PostgreSQL with row-level security on all 31 tables plus 6 foreign-key triggers, so no customer can reach another's data even through an application bug.",
         },
         {
-          title: "Project Hub",
+          title: "Predictable AI Cost",
           content:
-            "Built a project management module to track B2B, B2C, and client milestones, integrating an AES-256-GCM encrypted credentials vault, per-project P&L tracking, and an automated handover-export system.",
+            "Prices every model call with a free token count before any billable call is made, making cost predictable per document.",
         },
       ],
     },
-    tags: [
-      "React",
-      "Supabase",
-      "PostgreSQL",
-      "Next.js",
-      "CRM",
-      "Claude AI"
-    ],
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Claude API"],
     githubUrl: "",
-    images: ["/CMS1.webp", "/CMS2.webp", "/CMS3.webp", "/CMS4.webp"],
+    liveUrl: "https://coi-project-eight.vercel.app/",
+    images: [],
     pdfs: [],
+  },
+  {
+    category: "DL/GenAI",
+    title: "finrag — Agentic RAG over SEC 10-K Filings",
+    description:
+      "Agentic RAG over 50 SEC 10-K filings, with hybrid retrieval, reranking and an evaluation suite gated in CI.",
+    details: {
+      overview:
+        "An agentic retrieval-augmented generation system over 50 SEC 10-K filings from 10 companies. It downloads filings from EDGAR, converts the filing HTML (tables included) into retrievable text, and puts a tool-calling agent in front of it that can both look facts up and compute with them. It began as a coursework notebook and was rebuilt as an installable, tested Python package.",
+      contributions: [
+        {
+          title: "Hybrid Retrieval & Reranking",
+          content:
+            "Fused BM25 and dense retrieval by reciprocal rank fusion, then reordered with a cross-encoder: hit rate 1.00 and MRR 0.82 on 30 labelled probes across the 50 filings (MRR 0.72 without reranking), with RAGAS faithfulness of 0.95.",
+        },
+        {
+          title: "Evaluation That Catches Regressions",
+          content:
+            "Built three evaluation tiers and a retrieval quality gate that runs on every pull request with no API key. A sweep over 13 values of k showed k=15 saturated the retrieval metrics at 28% fewer tokens but cut answer faithfulness to 0.65, so k=20 shipped instead.",
+        },
+        {
+          title: "Tool-Calling Agent",
+          content:
+            "Gave the agent an AST-whitelisted calculator tool so financial ratios are computed rather than hallucinated.",
+        },
+        {
+          title: "Data Correctness",
+          content:
+            "Found and fixed a fiscal-year metadata bug that had corrupted six of the ten default tickers; filter accuracy (right company, right year) now holds at 1.00.",
+        },
+      ],
+    },
+    tags: ["Python", "LangChain", "ChromaDB", "RAGAS", "Hybrid Retrieval", "Vertex AI"],
+    githubUrl: "https://github.com/HarisTahir2003/finrag",
+    images: ["/finrag-ksweep.png"],
+    pdfs: [{ name: "Original Coursework Report", url: "/Finance_Project_Report.pdf" }],
   },
   {
     category: "Software Engineering",
     title: "Power Zone Inventory Management System",
     description:
-      "A production-ready Inventory Management System for enterprise diesel generator manufacturing.",
+      "A production inventory platform for an enterprise diesel generator manufacturer.",
     details: {
       overview:
-        "Delivered an end-to-end, production-ready Inventory Management System for a prominent enterprise-level diesel generator manufacturer, Power Zone.",
+        "Delivered an end-to-end, production inventory management system for Power Zone, an enterprise diesel generator manufacturer, replacing a legacy spreadsheet process and cutting client-reported inventory mismatches by over 98%.",
       contributions: [
         {
-          title: "Full Stack Delivery",
+          title: "Full-Stack Delivery",
           content:
             "Designed and shipped the complete operational flow covering shipments, factory receiving, engine and alternator coupling, order creation and fulfillment, and stock adjustments.",
         },
         {
-          title: "Concurrency Safe Engine",
+          title: "Concurrency-Safe Engine",
           content:
-            "Engineered a derived stock model on atomic PostgreSQL functions. This utilizes row and advisory level locking with post write balance guards to guarantee accurate stock under simultaneous edits.",
+            "Engineered a derived stock model on atomic PostgreSQL functions, using row-level and advisory locking with post-write balance guards to guarantee accurate stock under simultaneous edits.",
         },
         {
           title: "Access Control and Security",
           content:
-            "Built role-based access control across seven distinct modules with an administrative tier. Hardened the platform using PostgreSQL Row Level Security, server-side authentication guards, and session revocation.",
+            "Built role-based access control across all 8 modules, enforced in PostgreSQL with row-level security, server-side authentication guards and session revocation; two months in production with zero data-integrity incidents.",
         },
         {
           title: "Analytics and Reporting",
           content:
-            "Developed a real-time dashboard featuring inventory matrices by rating and one-click data exports to CSV and Excel.",
+            "Developed a real-time dashboard with inventory matrices by rating and one-click CSV and Excel exports.",
         },
       ],
     },
-    tags: ["Next.js", "React", "PostgreSQL", "Vercel", "Supabase"],
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Vercel"],
     githubUrl: "",
     images: ["/IMS1.webp", "/IMS2.webp", "/IMS3.webp"],
+    pdfs: [],
+  },
+  {
+    category: "Software Engineering",
+    title: "HealthSync",
+    description:
+      "Telemedicine app connecting patients directly to verified doctors.",
+    details: {
+      overview:
+        "A telemedicine app that connects patients directly to verified doctors for search, booking and in-app consultation. I led a 5-person Agile team through the original build (Django and MongoDB, 2025), then rewrote it on my own onto FastAPI and PostgreSQL with 89 automated tests (2026).",
+      contributions: [
+        {
+          title: "Team Lead (2025)",
+          content:
+            "Led a 5-person team through end-to-end delivery of the original build: appointment booking, live in-app chat, email notifications and an AI chatbot for routine patient queries, shipped as an Android build.",
+        },
+        {
+          title: "Solo Rewrite (2026)",
+          content:
+            "Rewrote the backend onto FastAPI and PostgreSQL with Firebase token authentication, double-booking prevented in the database, and 89 automated tests.",
+        },
+        {
+          title: "Doctor Verification",
+          content:
+            "Built a credential upload and review flow backed by Firebase and Cloudinary, with an admin console for verifying doctors.",
+        },
+      ],
+    },
+    tags: ["React Native", "Expo", "TypeScript", "FastAPI", "PostgreSQL", "Firebase", "pytest"],
+    githubUrl: "https://github.com/HarisTahir2003/healthsync",
+    images: ["/healthsync-1.webp", "/healthsync-2.webp", "/healthsync-3.webp", "/healthsync-4.webp", "/healthsync-5.webp", "/healthsync-6.webp"],
+    pdfs: [{ name: "Original Course Report", url: "/HealthSync_Report.pdf" }],
+  },
+  {
+    category: "DL/GenAI",
+    title: "Automated Tuberculosis Detection",
+    description:
+      "Two-stage deep learning pipeline that segments the lungs, then detects tuberculosis in chest X-rays.",
+    details: {
+      overview:
+        "A Deep Learning course project, built with one teammate in collaboration with the LUMS Computer Vision & Graphics Lab: a two-stage pipeline that first segments the lungs with UNet++, then classifies the segmented X-ray for tuberculosis.",
+      contributions: [
+        {
+          title: "Data Curation",
+          content:
+            "Curated a balanced 6,000-image training set from 11,000+ public chest X-rays across multiple repositories, so the model does not learn one source's imaging quirks.",
+        },
+        {
+          title: "Segmentation-First Pipeline",
+          content:
+            "UNet++ lung segmentation (0.96 Dice) feeding an SEResNet50 classifier reached 99% accuracy and 0.99 macro F1; a Swin Transformer baseline reached 96.28%.",
+        },
+        {
+          title: "Explainability",
+          content:
+            "Used GradCAM++ heatmaps to verify that the classifier attends to pulmonary regions rather than image artifacts.",
+        },
+        {
+          title: "Write-Up",
+          content:
+            "Documented the methodology and evaluation (IoU, F1, sensitivity) in a research manuscript (unpublished).",
+        },
+      ],
+    },
+    tags: ["PyTorch", "UNet++", "SEResNet50", "Swin Transformer", "GradCAM++"],
+    githubUrl: "https://github.com/HarisTahir2003/Deep-Learning-Project-Group-17",
+    images: [],
+    pdfs: [],
+  },
+  {
+    category: "Software Engineering",
+    title: "Company Management System",
+    description:
+      "CRM and operations platform with a Chrome extension for lead capture, AI-personalized outreach and automated bookkeeping.",
+    details: {
+      overview:
+        "A modular CRM and business-operations platform covering lead generation, outreach, accounting and project tracking, built to replace a stack of separate SaaS subscriptions.",
+      contributions: [
+        {
+          title: "Browser-to-CRM Lead Ingestion",
+          content:
+            "A Manifest V3 Chrome extension that intercepts network responses (more stable than DOM scraping alone) to pull contacts from lead generation tools into the CRM, processing 350–400 leads a week.",
+        },
+        {
+          title: "Automated Outreach",
+          content:
+            "A two-way IMAP/SMTP email system that personalizes outreach with the Claude API, with throttled sending queues and a test-mode gate against accidental live sends, cutting manual outreach time by over 75%.",
+        },
+        {
+          title: "Automated Double-Entry Accounting",
+          content:
+            "Receipts parsed by a vision model and posted to the ledger automatically, cutting per-receipt entry from about 60 seconds to 5 and producing trial balances, income statements and balance sheets.",
+        },
+        {
+          title: "Project Hub",
+          content:
+            "Milestone tracking with per-project P&L, an AES-256-GCM encrypted credentials vault and automated handover exports.",
+        },
+      ],
+    },
+    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Chrome Extension", "Claude API"],
+    githubUrl: "",
+    images: ["/CMS1.webp", "/CMS2.webp", "/CMS3.webp", "/CMS4.webp"],
     pdfs: [],
   },
   {
@@ -477,78 +594,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/HarisTahir2003/ludo-game",
     images: ["/ludo1.webp", "/ludo2.webp", "/ludo3.webp", "/ludo4.webp", "/ludo5.webp", "/ludo6.webp"],
     pdfs: [],
-  },
-  {
-    category: "DL/GenAI",
-    title: "Agentic 10-K Intelligence System",
-    description:
-      "Agentic NLP pipeline for automated extraction and summarization of SEC 10-K filings.",
-    details: {
-      overview:
-        "Developed a modular NLP pipeline to automate extraction, summarization, and cross-document trend inference from high-density SEC 10-K filings.",
-      contributions: [
-        {
-          title: "Extractive QnA",
-          content:
-            "Built a RAG pipeline using Gemini 2.0 Flash and ChromaDB, boosting RAGAS Faithfulness from 0.18 to 0.74 through prompting techniques like Chain-of-Thought and Few-Shot prompting.",
-        },
-        {
-          title: "Financial Summarization",
-          content:
-            "Engineered a summarization engine for earnings transcripts, achieving a 4.39/5.0 G-Eval coherence score for professional investment memos.",
-        },
-        {
-          title: "Agentic Research Agent",
-          content:
-            "Designed an autonomous Plan-and-Execute agent for multi-year analysis across 50 filings, utilizing a custom Python calculator tool to ensure mathematical precision for complex ratios.",
-        },
-        {
-          title: "Data Engineering",
-          content:
-            "Implemented semantic element partitioning and custom HTML-to-Markdown table conversion to maintain the structural integrity of complex financial tables.",
-        },
-      ],
-    },
-    tags: ["RAG", "LangChain", "ChromaDB", "Gemini", "Prompt Engineering"],
-    githubUrl: "https://github.com/HarisTahir2003/NLP_Applications_for_Financial_Reports",
-    images: ["/Fin-1.webp", "/Fin-2.webp", "/Fin-3.webp"],
-    pdfs: [{ name: "Project Report", url: "/Finance_Project_Report.pdf" }],
-  },
-  {
-    category: "Software Engineering",
-    title: "HealthSync",
-    description:
-      "Android healthcare mobile application connecting patients directly with verified doctors.",
-    details: {
-      overview:
-        "Led a team of five in the end-to-end development of HealthSync, an android mobile application designed to democratize healthcare access by eliminating third-party intermediaries and connecting patients directly with verified doctors.",
-      contributions: [
-        {
-          title: "Full-Stack Architecture",
-          content:
-            "Built a healthcare mobile app using React Native (TypeScript) with a Django (Python) and MongoDB backend.",
-        },
-        {
-          title: "Core Healthcare Features",
-          content:
-            "Engineered appointment booking, a live chat system, and automated email notifications to facilitate seamless communication between medical professionals and patients.",
-        },
-        {
-          title: "Secure Credential Management",
-          content:
-            "Implemented a robust doctor verification system utilizing Firebase Storage for secure document and credential handling.",
-        },
-        {
-          title: "AI Chatbot Integration",
-          content:
-            "Integrated the DeepSeek API to build an automated chatbot that handles patient queries on the platform.",
-        },
-      ],
-    },
-    tags: ["React Native", "Firebase", "Django", "MongoDB", "TypeScript", "Android", "DeepSeek API"],
-    githubUrl: "https://github.com/HarisTahir2003/SE-Project-Group-9",
-    images: ["/healthsync-1.webp", "/healthsync-2.webp", "/healthsync-3.webp", "/healthsync-4.webp", "/healthsync-5.webp", "/healthsync-6.webp"],
-    pdfs: [{ name: "Project Report", url: "/HealthSync_Report.pdf" }],
   },
   {
     category: "AI/ML",
@@ -673,61 +718,43 @@ export const projects: Project[] = [
  * `slug: null` and fall back to a generic icon + name.
  */
 export const techLogos: TechLogo[] = [
+  { name: "Python", slug: "python" },
   { name: "TypeScript", slug: "typescript" },
   { name: "React", slug: "react" },
-  { name: "HTML", slug: "html5" },
-  { name: "CSS", slug: "css" },
+  { name: "Next.js", slug: "nextdotjs" },
+  { name: "FastAPI", slug: "fastapi" },
+  { name: "PostgreSQL", slug: "postgresql" },
   { name: "Supabase", slug: "supabase" },
-  { name: "Vercel", slug: "vercel" },
   { name: "PyTorch", slug: "pytorch" },
-  { name: "Python", slug: "python" },
   { name: "LangChain", slug: "langchain" },
   { name: "Hugging Face", slug: "huggingface" },
   { name: "scikit-learn", slug: "scikitlearn" },
-  { name: "pandas", slug: "pandas" },
-  { name: "NumPy", slug: "numpy" },
+  { name: "Docker", slug: "docker" },
   { name: "Git", slug: "git" },
-  { name: "STATA", slug: null }, // not in simple-icons
-
-  // TODO: add more technologies here ↓
+  { name: "Vercel", slug: "vercel" },
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
     title: "Languages",
     icon: "code",
-    skills: ["Python", "SQL", "C++", "JavaScript", "TypeScript", "HTML / CSS"],
+    skills: ["Python", "TypeScript", "JavaScript", "SQL", "C++", "HTML / CSS"],
   },
   {
-    title: "ML & AI Frameworks",
+    title: "ML & AI",
     icon: "cpu",
-    skills: [
-      "PyTorch",
-      "LangChain",
-      "HuggingFace",
-      "Scikit-Learn",
-      "Pandas",
-      "NumPy",
-    ],
+    skills: ["PyTorch", "scikit-learn", "XGBoost", "LangChain", "ChromaDB", "RAGAS", "Hugging Face", "OpenCV", "Pandas", "NumPy"],
   },
   {
-    title: "Tools & Platforms",
+    title: "Web & Backend",
     icon: "terminal",
-    skills: ["Git", "STATA", "Power BI", "MS Excel"],
+    skills: ["React", "Next.js", "Node.js", "FastAPI", "React Native (Expo)", "Laravel"],
   },
   {
-    title: "Concepts",
+    title: "Data & Infrastructure",
     icon: "database",
-    skills: [
-      "Deep Learning",
-      "Natural Language Processing",
-      "Feature Engineering",
-      "RAG Systems",
-      "Multi-Agent Systems",
-    ],
+    skills: ["PostgreSQL", "Supabase", "MongoDB", "Firebase", "Docker", "GitHub Actions", "Vercel", "Git"],
   },
-
-  // TODO: add more skill groups here ↓
 ];
 
 export const certificates: Certificate[] = [
@@ -764,51 +791,8 @@ export const certificates: Certificate[] = [
 /*  BLOG                                                                       */
 /* -------------------------------------------------------------------------- */
 
+// Empty until real posts are written; /blog returns 404 while this is empty.
 export const blogPosts: BlogPost[] = [
-  {
-    title: "Understanding RAG: Improving LLM Accuracy with Context",
-    excerpt:
-      "A deep dive into Retrieval-Augmented Generation and how it solves the 'hallucination' problem in large language models.",
-    date: "Dec 15, 2025",
-    readingTime: "8 min read",
-    tags: ["LLM", "RAG", "AI"],
-    slug: "understanding-rag",
-    content: [
-      "Retrieval-Augmented Generation (RAG) has become one of the most practical techniques for making large language models reliable in production. Instead of relying solely on what a model memorized during training, RAG retrieves relevant context at query time and grounds the model's response in that context.",
-      "This post is a placeholder — replace this body with your full article. You can write as many paragraphs as you like here; each string in the `content` array becomes a paragraph on the article page.",
-      "// TODO: write the full post.",
-    ],
-  },
-  {
-    title: "Fine-tuning LoRA Models on a MacBook Pro",
-    excerpt:
-      "A guide on optimizing memory usage and managing disk space when fine-tuning small language models locally.",
-    date: "Dec 05, 2025",
-    readingTime: "6 min read",
-    tags: ["MLOps", "Fine-tuning", "Python"],
-    slug: "lora-finetuning-guide",
-    content: [
-      "Low-Rank Adaptation (LoRA) makes it feasible to fine-tune capable models on consumer hardware by training a small set of adapter weights instead of the full network.",
-      "This post is a placeholder — replace this body with your full article.",
-      "// TODO: write the full post.",
-    ],
-  },
-  {
-    title: "The Power of Multi-Agent Systems in Software Development",
-    excerpt:
-      "Exploring how multiple AI agents can debate and refine ideas to reach a consensus in complex project environments.",
-    date: "Nov 28, 2025",
-    readingTime: "10 min read",
-    tags: ["Multi-Agent", "Architecture", "Design"],
-    slug: "multi-agent-systems",
-    content: [
-      "Multi-agent systems decompose a hard problem into specialized roles — a planner, a critic, an executor — that collaborate (and sometimes disagree) to produce a better final answer than any single pass.",
-      "This post is a placeholder — replace this body with your full article.",
-      "// TODO: write the full post.",
-    ],
-  },
-
-  // TODO: add more blog posts here ↓ (give each a unique slug)
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -826,6 +810,4 @@ export const sectionLinks: NavLink[] = [
 ];
 
 /** Standalone routes */
-export const routeLinks: NavLink[] = [
-  { name: "Blog", href: "/blog" },
-];
+export const routeLinks: NavLink[] = [];

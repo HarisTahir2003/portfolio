@@ -23,14 +23,21 @@ const display = Fraunces({
   axes: ["opsz"],
 });
 
+const SITE_URL = "https://portfolio-wheat-sigma-73.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${profile.name} — ${profile.title}`,
   description: profile.shortBio,
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${profile.name} — ${profile.title}`,
     description: profile.shortBio,
+    url: SITE_URL,
+    siteName: profile.name,
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

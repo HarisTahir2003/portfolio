@@ -64,14 +64,14 @@ export default function About() {
                 <div className="flex-1 overflow-x-auto whitespace-nowrap p-6 font-mono text-sm leading-relaxed text-white md:p-8 md:text-base">
                   <p><span className="text-blue-400">developer</span> <span className="text-purple-400">=</span> {"{"}</p>
                   <p className="ml-4"><span className="text-green-400">&quot;name&quot;</span>: <span className="text-green-400">&quot;{profile.name}&quot;</span>,</p>
-                  <p className="ml-4"><span className="text-green-400">&quot;role&quot;</span>: <span className="text-green-400">&quot;{profile.education}&quot;</span>,</p>
-                  <p className="ml-4"><span className="text-green-400">&quot;focus&quot;</span>: [<span className="text-green-400">&quot;Software Engineering&quot;</span>, <span className="text-green-400">&quot;AI Automation&quot;</span>],</p>
+                  <p className="ml-4"><span className="text-green-400">&quot;role&quot;</span>: <span className="text-green-400">&quot;{profile.title}&quot;</span>,</p>
+                  <p className="ml-4"><span className="text-green-400">&quot;focus&quot;</span>: [<span className="text-green-400">&quot;LLM & RAG Systems&quot;</span>, <span className="text-green-400">&quot;Full-Stack Products&quot;</span>],</p>
                   <p className="ml-4 flex whitespace-normal">
                     <span className="shrink-0 text-green-400">&quot;bio&quot;:&nbsp;</span>
                     <span className="text-green-400">&quot;{profile.longBio[0]}&quot;,</span>
                   </p>
                 <p className="ml-4"><span className="text-green-400">&quot;location&quot;</span>: <span className="text-green-400">&quot;{profile.location}&quot;</span>,</p>
-                <p className="ml-4"><span className="text-green-400">&quot;resume&quot;</span>: <span className="text-purple-400">lambda</span>: <span className="text-yellow-300">download</span>(<span className="text-green-400">&quot;Haris_Resume.pdf&quot;</span>)</p>
+                <p className="ml-4"><span className="text-green-400">&quot;resume&quot;</span>: <span className="text-purple-400">lambda</span>: <span className="text-yellow-300">download</span>(<span className="text-green-400">&quot;Haris_Tahir_Rana_CV.pdf&quot;</span>)</p>
                 <p>{"}"}</p>
               </div>
 
@@ -120,11 +120,19 @@ export default function About() {
                   <div className="flex items-center gap-2">
                     <a
                       href={profile.resumeUrl}
-                      download="Haris_Resume.pdf"
+                      download
                       className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
                     >
                       <Download size={16} />
-                      Download
+                      AI Engineer
+                    </a>
+                    <a
+                      href={profile.resumeSweUrl}
+                      download
+                      className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent"
+                    >
+                      <Download size={16} />
+                      Software Engineer
                     </a>
                     <button
                       onClick={() => setCvOpen(false)}

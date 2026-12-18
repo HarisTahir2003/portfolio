@@ -117,7 +117,7 @@ export default function Experience() {
           eyebrow="02 — Experience"
           title="Where I've"
           accent="worked"
-          description="Research, engineering, and analysis roles across medical imaging, web development, finance, and sustainability."
+          description="Full-stack engineering, applied machine learning, and research roles."
         />
 
         {/* `--line-x` is where the vertical timeline line sits (left gutter
