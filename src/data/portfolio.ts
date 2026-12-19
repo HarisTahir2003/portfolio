@@ -150,7 +150,7 @@ export const profile: Profile = {
   shortBio:
     "Software & AI engineer (LUMS CS, AI specialization). I build LLM and RAG systems, machine learning models and the full-stack products around them.",
   longBio: [
-    "I'm Haris, a software and AI engineer. I graduated from LUMS in June 2026 with a BSc (Hons.) in Computer Science, specializing in Artificial Intelligence, with High Merit.",
+    "I'm Haris, a software and AI engineer. I graduated from LUMS in July 2026 with a BSc (Hons.) in Computer Science, specializing in Artificial Intelligence, with High Merit.",
     "My work sits where models meet products: a RAG system over SEC filings with an evaluation suite gated in CI, a multi-tenant compliance SaaS that reads insurance certificates with an LLM, an inventory platform that replaced a manufacturer's spreadsheets, and clinical machine learning for speech and chest X-rays.",
     "I care about measuring things honestly and building systems that hold up in production: integrity enforced in the database, real test suites, and evaluations that catch regressions before users do.",
     "Outside of work, I enjoy playing tennis and cricket, reading history and poetry, and tinkering with new technologies.",
@@ -183,7 +183,7 @@ export const educations: Education[] = [
     institution: "Lahore University of Management Sciences",
     location: "Lahore, Pakistan",
     degree: "BSc (Hons.) in Computer Science (Artificial Intelligence Specialization)",
-    duration: "Aug 2022 – Jun 2026",
+    duration: "Aug 2022 – Jul 2026",
     gpa: "3.37/4.0",
     featured: true,
     details: [
