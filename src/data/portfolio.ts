@@ -350,20 +350,20 @@ export const projects: Project[] = [
     category: "DL/GenAI",
     title: "finrag — Agentic RAG over SEC 10-K Filings",
     description:
-      "Agentic RAG over 50 SEC 10-K filings, with hybrid retrieval, reranking and an evaluation suite gated in CI.",
+      "Agentic RAG over 50 SEC 10-K filings with hybrid retrieval and reranking, deployed with a web interface that links every figure to its source.",
     details: {
       overview:
-        "An agentic retrieval-augmented generation system over 50 SEC 10-K filings from 10 companies. It downloads filings from EDGAR, converts the filing HTML (tables included) into retrievable text, and puts a tool-calling agent in front of it that can both look facts up and compute with them. It began as a coursework notebook and was rebuilt as an installable, tested Python package.",
+        "An agentic retrieval-augmented generation system over 50 SEC 10-K filings from 10 companies. It downloads filings from EDGAR, converts the filing HTML (tables included) into retrievable text, and puts a tool-calling agent in front of it that can both look facts up and compute with them. It began as a coursework notebook and was rebuilt as an installable Python package with 413 offline tests, a FastAPI service on Google Cloud Run and a Next.js interface on Cloudflare Pages that ticks every figure matching a source passage or calculation.",
       contributions: [
         {
           title: "Hybrid Retrieval & Reranking",
           content:
-            "Fused BM25 and dense retrieval by reciprocal rank fusion, then reordered with a cross-encoder: hit rate 1.00 and MRR 0.82 on 30 labelled probes across the 50 filings (MRR 0.72 without reranking), with RAGAS faithfulness of 0.95.",
+            "Fused BM25 and dense retrieval by reciprocal rank fusion, then reordered with a cross-encoder: the right passage retrieved on 30 of 30 labelled probes and MRR 0.84 (0.695 with vector search alone), with faithfulness of 0.975. The agent puts the right figure in the answer on 15 of 15 questions with a checkable figure.",
         },
         {
           title: "Evaluation That Catches Regressions",
           content:
-            "Built three evaluation tiers and a retrieval quality gate that runs on every pull request with no API key. A sweep over 13 values of k showed k=15 saturated the retrieval metrics at 28% fewer tokens but cut answer faithfulness to 0.65, so k=20 shipped instead.",
+            "Built three evaluation tiers and a retrieval quality gate that runs on every pull request with no API key. A sweep over 13 values of k showed k=15 saturated the retrieval metrics at 28% fewer tokens but cut answer faithfulness to 0.65, so k=20 shipped instead. Checking the test questions themselves found six errors in the expected answers.",
         },
         {
           title: "Tool-Calling Agent",
@@ -377,8 +377,9 @@ export const projects: Project[] = [
         },
       ],
     },
-    tags: ["Python", "LangChain", "ChromaDB", "RAGAS", "Hybrid Retrieval", "Vertex AI"],
+    tags: ["Python", "LangChain", "ChromaDB", "RAGAS", "Hybrid Retrieval", "Gemini", "FastAPI", "Next.js"],
     githubUrl: "https://github.com/HarisTahir2003/finrag",
+    liveUrl: "https://finrag-74n.pages.dev/",
     images: ["/finrag-ksweep.png"],
     pdfs: [{ name: "Original Coursework Report", url: "/Finance_Project_Report.pdf" }],
   },
