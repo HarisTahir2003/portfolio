@@ -353,12 +353,12 @@ export const projects: Project[] = [
       "Agentic RAG over 50 SEC 10-K filings with hybrid retrieval and reranking, deployed with a web interface that links every figure to its source.",
     details: {
       overview:
-        "An agentic retrieval-augmented generation system over 50 SEC 10-K filings from 10 companies. It downloads filings from EDGAR, converts the filing HTML (tables included) into retrievable text, and puts a tool-calling agent in front of it that can both look facts up and compute with them. It began as a coursework notebook and was rebuilt as an installable Python package with 413 offline tests, a FastAPI service on Google Cloud Run and a Next.js interface on Cloudflare Pages that ticks every figure matching a source passage or calculation.",
+        "An agentic retrieval-augmented generation system over 50 SEC 10-K filings from 10 companies. It downloads filings from EDGAR, converts the filing HTML (tables included) into retrievable text, and puts a tool-calling agent in front of it that can both look facts up and compute with them. It began as a coursework notebook and was rebuilt as an installable, tested Python package with a FastAPI service on Google Cloud Run and a Next.js interface on Cloudflare Pages that ticks every figure matching a source passage or calculation.",
       contributions: [
         {
           title: "Hybrid Retrieval & Reranking",
           content:
-            "Fused BM25 and dense retrieval by reciprocal rank fusion, then reordered with a cross-encoder: the right passage retrieved on 30 of 30 labelled probes and MRR 0.84 (0.695 with vector search alone), with faithfulness of 0.975. The agent puts the right figure in the answer on 15 of 15 questions with a checkable figure.",
+            "Fused BM25 and dense retrieval by reciprocal rank fusion, then reordered with a cross-encoder, reaching hit rate 1.00 and MRR 0.84 on 30 labelled probes (MRR 0.695 with vector search alone), with faithfulness of 0.975.",
         },
         {
           title: "Evaluation That Catches Regressions",
