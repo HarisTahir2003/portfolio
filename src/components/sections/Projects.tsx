@@ -162,23 +162,8 @@ export default function Projects() {
                   Overview
                 </h4>
                 <p className="mt-2 leading-relaxed text-ink-muted">
-                  {selectedProject.details.overview}
+                  {selectedProject.details}
                 </p>
-
-                <h4 className="mt-8 text-sm font-semibold uppercase tracking-wider text-ink-faint">
-                  Key Contributions
-                </h4>
-                <ul className="mt-3 space-y-3">
-                  {selectedProject.details.contributions.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-ink-muted">
-                      <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
-                      <span>
-                        <strong className="text-ink">{item.title}:</strong>{" "}
-                        {item.content}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
 
                 {/* Gallery */}
                 {selectedProject.images.length > 0 && (
