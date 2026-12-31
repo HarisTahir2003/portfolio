@@ -100,7 +100,7 @@ function ScrambleText({
           <span 
             key={i} 
             className={isDecoded ? finalColor : scrambleColor}
-            style={isDecoded ? { textShadow: "0 0 10px rgba(255,255,255,0.2)" } : undefined}
+            style={isDecoded ? { textShadow: "0 0 10px color-mix(in srgb, var(--text) 20%, transparent)" } : undefined}
           >
             {displayChar}
           </span>
@@ -221,8 +221,8 @@ export default function Hero() {
           onDone={() => setStep("title")}
           as="h1"
           className="mt-5 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl font-mono"
-          scrambleColor="text-green-400"
-          finalColor="text-white"
+          scrambleColor="text-accent"
+          finalColor="text-ink"
         />
 
         <ScrambleText
@@ -253,7 +253,7 @@ export default function Hero() {
         >
           <Link
             href="/#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-white transition-all hover:bg-accent-bright"
+            className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-on-accent transition-all hover:bg-accent-bright"
           >
             View Work
             <ArrowUpRight

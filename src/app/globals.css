@@ -1,27 +1,41 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   DESIGN TOKENS  —  cool dark, navy-black base + a single electric-blue accent
+   DESIGN TOKENS  —  charcoal base + a single amber accent (old theme: themes/)
    ========================================================================== */
 
 :root {
-  /* Surfaces (cool blue-black) */
-  --bg: #0a0e16;
-  --bg-elevated: #121826;
-  --bg-card: #141b2b;
-  --border: #232c3d;
-  --border-strong: #33405a;
+  /* Surfaces (neutral charcoal) */
+  --bg: #161616;
+  --bg-elevated: #1e1e1e;
+  --bg-card: #242423;
+  --border: #383735;
+  --border-strong: #6b6862;
 
-  /* Text (slightly cool white → blue-grey) */
-  --text: #e8eef7;
-  --text-muted: #94a3b8;
-  --text-faint: #5b6678;
+  /* Text (warm white → warm grey) */
+  --text: #f4f1ea;
+  --text-muted: #b9b4aa;
+  --text-faint: #938e84;
 
-  /* Accent — electric blue */
-  --accent: #3b82f6;
-  --accent-bright: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.12);
-  --accent-ring: rgba(59, 130, 246, 0.35);
+  /* Accent — amber, with dark text on top of it */
+  --accent: #f0a830;
+  --accent-bright: #ffc562;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent) 35%, transparent);
+  --on-accent: #161616;
+  --success: #34d399;
+  --danger: #f87171;
+
+  /* Code window in About */
+  --code-bg: #1b1b1a;
+  --code-text: #f4f1ea;
+  --code-name: #ffc562;
+  --code-keyword: #f28b6d;
+  --code-string: #b5c98a;
+  --code-call: #f4f1ea;
+
+  /* How much of each brand logo colour to keep; the rest is --text */
+  --brand-mix: 70%;
 }
 
 @theme inline {
@@ -37,6 +51,15 @@
 
   --color-accent: var(--accent);
   --color-accent-bright: var(--accent-bright);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-code-bg: var(--code-bg);
+  --color-code-text: var(--code-text);
+  --color-code-name: var(--code-name);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-string: var(--code-string);
+  --color-code-call: var(--code-call);
 
   /* Fonts wired up by next/font in layout.tsx */
   --font-sans: var(--font-sans), system-ui, sans-serif;
@@ -83,8 +106,8 @@ body {
 /* Subtle grain/vignette layer used behind content */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--text) 2.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 2.5%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);

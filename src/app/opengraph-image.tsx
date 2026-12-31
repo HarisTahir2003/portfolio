@@ -16,14 +16,14 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0a0f1a",
-          color: "#e6edf7",
+          background: "#161616",
+          color: "#f4f1ea",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ fontSize: 72, fontWeight: 700 }}>{profile.name}</div>
-        <div style={{ fontSize: 40, color: "#60a5fa", marginTop: 16 }}>{profile.title}</div>
-        <div style={{ fontSize: 28, color: "#94a3b8", marginTop: 32, maxWidth: 1000 }}>
+        <div style={{ fontSize: 40, color: "#ffc562", marginTop: 16 }}>{profile.title}</div>
+        <div style={{ fontSize: 28, color: "#b9b4aa", marginTop: 32, maxWidth: 1000 }}>
           LLM & RAG systems · Machine learning · Full-stack products
         </div>
       </div>

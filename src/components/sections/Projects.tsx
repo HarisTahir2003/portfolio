@@ -83,7 +83,7 @@ export default function Projects() {
                 onClick={() => setActiveFilter(cat)}
                 className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
                   activeFilter === cat
-                    ? "border-accent bg-accent text-bg"
+                    ? "border-accent bg-accent text-on-accent"
                     : "border-border text-ink-muted hover:border-border-strong hover:text-ink"
                 }`}
               >
@@ -221,7 +221,7 @@ export default function Projects() {
                           rel="noopener noreferrer"
                           className="group flex items-center gap-3 rounded-xl border border-border bg-bg-card p-3.5 transition-all hover:border-accent"
                         >
-                          <span className="rounded-lg bg-bg p-2 text-accent transition-colors group-hover:bg-accent group-hover:text-bg">
+                          <span className="rounded-lg bg-bg p-2 text-accent transition-colors group-hover:bg-accent group-hover:text-on-accent">
                             <FileText size={20} />
                           </span>
                           <span>
@@ -246,7 +246,7 @@ export default function Projects() {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-bg transition-colors hover:bg-accent-bright"
+                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-bright"
                   >
                     <ExternalLink size={18} /> Live Site
                   </a>
@@ -256,7 +256,7 @@ export default function Projects() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-bg transition-colors hover:bg-accent-bright"
+                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-bright"
                   >
                     <Github size={18} /> View Source
                   </a>
@@ -293,7 +293,7 @@ export default function Projects() {
                 prevImage();
               }}
               aria-label="Previous image"
-              className="absolute left-4 z-50 rounded-full bg-white/10 p-3.5 text-white transition-all hover:bg-accent hover:text-bg md:left-10"
+              className="absolute left-4 z-50 rounded-full bg-white/10 p-3.5 text-white transition-all hover:bg-accent hover:text-on-accent md:left-10"
             >
               <ChevronLeft size={30} />
             </button>
@@ -303,7 +303,7 @@ export default function Projects() {
                 nextImage();
               }}
               aria-label="Next image"
-              className="absolute right-4 z-50 rounded-full bg-white/10 p-3.5 text-white transition-all hover:bg-accent hover:text-bg md:right-10"
+              className="absolute right-4 z-50 rounded-full bg-white/10 p-3.5 text-white transition-all hover:bg-accent hover:text-on-accent md:right-10"
             >
               <ChevronRight size={30} />
             </button>
@@ -318,7 +318,7 @@ export default function Projects() {
               onClick={(e) => e.stopPropagation()}
             />
 
-            <div className="absolute bottom-6 font-mono text-sm text-ink-faint">
+            <div className="absolute bottom-6 font-mono text-sm text-white/70">
               {lightboxIndex + 1} / {selectedProject.images.length}
             </div>
           </motion.div>

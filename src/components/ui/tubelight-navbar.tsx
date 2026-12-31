@@ -91,9 +91,9 @@ export function NavBar({ items, className, defaultActive }: NavBarProps) {
                 "relative cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-colors",
                 "text-ink-muted hover:text-accent",
                 isActive && "text-accent",
-                // Standout CTA (e.g. Contact): filled accent pill, crisp white text
+                // Standout CTA (e.g. Contact): filled accent pill, on-accent text
                 item.cta &&
-                  "bg-accent !text-white hover:!text-white hover:bg-accent-bright shadow-md shadow-accent/30"
+                  "bg-accent !text-on-accent hover:!text-on-accent hover:bg-accent-bright shadow-md shadow-accent/30"
               )}
             >
               <span className="hidden md:inline">{item.name}</span>

@@ -92,7 +92,7 @@ export default function Skills() {
                       className="object-cover transition-transform group-hover:scale-105"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-bg/60 opacity-0 transition-opacity group-hover:opacity-100">
-                      <span className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-bg">
+                      <span className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-on-accent">
                         View
                       </span>
                     </div>

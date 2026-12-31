@@ -8,7 +8,7 @@ function Chip({ item, ariaHidden }: { item: TechLogo; ariaHidden?: boolean }) {
   return (
     <li
       aria-hidden={ariaHidden}
-      style={{ color: brand }}
+      style={{ color: `color-mix(in srgb, ${brand} var(--brand-mix), var(--text))` }}
       className="flex shrink-0 items-center gap-2.5 px-7"
     >
       <SimpleIcon slug={item.slug} name={item.name} size={26} />

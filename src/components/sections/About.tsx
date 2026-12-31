@@ -52,7 +52,7 @@ export default function About() {
           {/* IDE Window */}
           <div className="md:col-span-2">
             <Reveal delay={0.1} className="h-full">
-              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-[#0f172a] shadow-2xl">
+              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-code-bg shadow-2xl">
                 {/* Window Header */}
                 <div className="flex items-center gap-2 border-b border-border bg-bg-card px-4 py-3">
                   <div className="h-3 w-3 rounded-full bg-red-500"></div>
@@ -61,17 +61,17 @@ export default function About() {
                   <span className="ml-4 font-sans text-xs text-ink-muted">about.py — portfolio</span>
                 </div>
                 {/* Code Content */}
-                <div className="flex-1 overflow-x-auto whitespace-nowrap p-6 font-mono text-sm leading-relaxed text-white md:p-8 md:text-base">
-                  <p><span className="text-blue-400">developer</span> <span className="text-purple-400">=</span> {"{"}</p>
-                  <p className="ml-4"><span className="text-green-400">&quot;name&quot;</span>: <span className="text-green-400">&quot;{profile.name}&quot;</span>,</p>
-                  <p className="ml-4"><span className="text-green-400">&quot;role&quot;</span>: <span className="text-green-400">&quot;{profile.title}&quot;</span>,</p>
-                  <p className="ml-4"><span className="text-green-400">&quot;focus&quot;</span>: [<span className="text-green-400">&quot;LLM & RAG Systems&quot;</span>, <span className="text-green-400">&quot;Full-Stack Products&quot;</span>],</p>
+                <div className="flex-1 overflow-x-auto whitespace-nowrap p-6 font-mono text-sm leading-relaxed text-code-text md:p-8 md:text-base">
+                  <p><span className="text-code-name">developer</span> <span className="text-code-keyword">=</span> {"{"}</p>
+                  <p className="ml-4"><span className="text-code-string">&quot;name&quot;</span>: <span className="text-code-string">&quot;{profile.name}&quot;</span>,</p>
+                  <p className="ml-4"><span className="text-code-string">&quot;role&quot;</span>: <span className="text-code-string">&quot;{profile.title}&quot;</span>,</p>
+                  <p className="ml-4"><span className="text-code-string">&quot;focus&quot;</span>: [<span className="text-code-string">&quot;LLM & RAG Systems&quot;</span>, <span className="text-code-string">&quot;Full-Stack Products&quot;</span>],</p>
                   <p className="ml-4 flex whitespace-normal">
-                    <span className="shrink-0 text-green-400">&quot;bio&quot;:&nbsp;</span>
-                    <span className="text-green-400">&quot;{profile.longBio[0]}&quot;,</span>
+                    <span className="shrink-0 text-code-string">&quot;bio&quot;:&nbsp;</span>
+                    <span className="text-code-string">&quot;{profile.longBio[0]}&quot;,</span>
                   </p>
-                <p className="ml-4"><span className="text-green-400">&quot;location&quot;</span>: <span className="text-green-400">&quot;{profile.location}&quot;</span>,</p>
-                <p className="ml-4"><span className="text-green-400">&quot;resume&quot;</span>: <span className="text-purple-400">lambda</span>: <span className="text-yellow-300">download</span>(<span className="text-green-400">&quot;Haris_Tahir_Rana_CV.pdf&quot;</span>)</p>
+                <p className="ml-4"><span className="text-code-string">&quot;location&quot;</span>: <span className="text-code-string">&quot;{profile.location}&quot;</span>,</p>
+                <p className="ml-4"><span className="text-code-string">&quot;resume&quot;</span>: <span className="text-code-keyword">lambda</span>: <span className="text-code-call">download</span>(<span className="text-code-string">&quot;Haris_Tahir_Rana_CV.pdf&quot;</span>)</p>
                 <p>{"}"}</p>
               </div>
 
@@ -80,11 +80,11 @@ export default function About() {
                 onClick={() => setCvOpen(true)} 
                 className="group flex w-full items-center justify-between border-t-2 border-accent bg-accent/90 px-6 py-4 font-sans transition-colors hover:bg-accent"
               >
-                <span className="flex items-center gap-3 font-bold tracking-wide text-white">
+                <span className="flex items-center gap-3 font-bold tracking-wide text-on-accent">
                   <Download size={18} />
                   Download Resume
                 </span>
-                <span className="font-mono text-sm text-white/70 transition group-hover:text-white">execute_resume()</span>
+                <span className="font-mono text-sm text-on-accent/85 transition group-hover:text-on-accent">execute_resume()</span>
               </button>
             </div>
             </Reveal>
@@ -121,7 +121,7 @@ export default function About() {
                     <a
                       href={profile.resumeUrl}
                       download
-                      className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-bright"
+                      className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-bright"
                     >
                       <Download size={16} />
                       Download

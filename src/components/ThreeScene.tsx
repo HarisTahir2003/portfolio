@@ -14,7 +14,7 @@ export default function ThreeScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 50% at 50% 35%, rgba(59,130,246,0.12), transparent 70%)",
+            "radial-gradient(60% 50% at 50% 35%, var(--accent-soft), transparent 70%)",
         }}
       />
 

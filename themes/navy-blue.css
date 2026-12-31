@@ -1,0 +1,45 @@
+/*
+ * Navy blue: the site's original theme, used until the charcoal and amber one.
+ *
+ * To bring it back, replace the :root block at the top of src/app/globals.css
+ * with this one, and use the old colours in src/app/opengraph-image.tsx:
+ *   background #0a0f1a, text #e6edf7, title #60a5fa, subtitle #94a3b8
+ *
+ * A few small spots differ slightly from the original (for example, text on
+ * the selected project filter is white, not navy). For the exact original,
+ * see commit 974ffe1.
+ */
+
+:root {
+  /* Surfaces (cool blue-black) */
+  --bg: #0a0e16;
+  --bg-elevated: #121826;
+  --bg-card: #141b2b;
+  --border: #232c3d;
+  --border-strong: #33405a;
+
+  /* Text (slightly cool white → blue-grey) */
+  --text: #e8eef7;
+  --text-muted: #94a3b8;
+  --text-faint: #5b6678;
+
+  /* Accent — electric blue */
+  --accent: #3b82f6;
+  --accent-bright: #60a5fa;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent) 35%, transparent);
+  --on-accent: #ffffff;
+  --success: oklch(76.5% 0.177 163.223);
+  --danger: oklch(70.4% 0.191 22.216);
+
+  /* Code window in About */
+  --code-bg: #0f172a;
+  --code-text: #ffffff;
+  --code-name: oklch(70.7% 0.165 254.624);
+  --code-keyword: oklch(71.4% 0.203 305.504);
+  --code-string: oklch(79.2% 0.209 151.711);
+  --code-call: oklch(90.5% 0.182 98.111);
+
+  /* How much of each brand logo colour to keep; the rest is --text */
+  --brand-mix: 100%;
+}

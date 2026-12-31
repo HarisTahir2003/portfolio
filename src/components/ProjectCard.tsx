@@ -35,7 +35,7 @@ export default function ProjectCard({
             </span>{" "}
             · {project.category}
           </span>
-          <span className="rounded-full bg-bg p-2 text-ink-faint transition-all group-hover:bg-accent group-hover:text-bg">
+          <span className="rounded-full bg-bg p-2 text-ink-faint transition-all group-hover:bg-accent group-hover:text-on-accent">
             <ArrowUpRight size={18} />
           </span>
         </div>

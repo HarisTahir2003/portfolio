@@ -38,7 +38,7 @@ const ICONS: Record<string, SI> = {
 
 // Lighten brand colors that are too dark to read on a dark background.
 const COLOR_OVERRIDES: Record<string, string> = {
-  vercel: "#ffffff",
+  vercel: "var(--text)",
   pandas: "#A371F7", // pandas' navy → its lighter purple accent
   numpy: "#4DABCF", // NumPy's navy → its lighter blue accent
   git: "#F03C2E",
@@ -54,7 +54,7 @@ export function getBrandColor(slug: string | null, name: string): string {
   if (slug && COLOR_OVERRIDES[slug]) return COLOR_OVERRIDES[slug];
   if (slug && ICONS[slug]) return `#${ICONS[slug].hex}`;
   if (FALLBACK[name]) return FALLBACK[name].color;
-  return "#94a3b8"; // ink-muted fallback
+  return "var(--text-muted)"; // ink-muted fallback
 }
 
 export default function SimpleIcon({

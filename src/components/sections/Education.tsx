@@ -30,7 +30,7 @@ export default function Education() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            className="hidden md:block absolute top-[11px] left-[5%] w-[90%] h-[2px] bg-gradient-to-r from-accent via-blue-400 to-accent rounded-full shadow-[0_0_10px_var(--accent-ring)] origin-left" 
+            className="hidden md:block absolute top-[11px] left-[5%] w-[90%] h-[2px] bg-gradient-to-r from-accent via-accent-bright to-accent rounded-full shadow-[0_0_10px_var(--accent-ring)] origin-left" 
           />
 
           {/* Mobile Vertical Line Background */}
@@ -42,7 +42,7 @@ export default function Education() {
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            className="md:hidden absolute top-2 left-[15px] w-[2px] h-[100%] bg-gradient-to-b from-accent to-blue-400 rounded-full shadow-[0_0_10px_var(--accent-ring)] origin-top" 
+            className="md:hidden absolute top-2 left-[15px] w-[2px] h-[100%] bg-gradient-to-b from-accent to-accent-bright rounded-full shadow-[0_0_10px_var(--accent-ring)] origin-top" 
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 relative z-10 pl-12 md:pl-0">
@@ -74,7 +74,7 @@ export default function Education() {
                   />
                   
                   {/* The Premium Card */}
-                  <div className={`relative w-full max-w-[340px] p-6 rounded-2xl border border-border/50 bg-bg-card/20 backdrop-blur-md transition-all duration-500 group-hover:-translate-y-2 group-hover:bg-bg-card/60 group-hover:border-accent/40 group-hover:shadow-[0_10px_40px_-10px_rgba(59,130,246,0.2)] flex flex-col ${
+                  <div className={`relative w-full max-w-[340px] p-6 rounded-2xl border border-border/50 bg-bg-card/20 backdrop-blur-md transition-all duration-500 group-hover:-translate-y-2 group-hover:bg-bg-card/60 group-hover:border-accent/40 group-hover:shadow-[0_10px_40px_-10px_var(--accent-ring)] flex flex-col ${
                     index === 0 ? "items-start text-left" : index === 1 ? "items-center text-center" : "items-end text-right"
                   }`}>
                     
@@ -87,7 +87,7 @@ export default function Education() {
                     <p className="text-ink-muted text-sm font-medium mb-3">{edu.degree}</p>
                     
                     {edu.gpa && (
-                      <div className="inline-flex items-center gap-1.5 mt-1 text-sm font-semibold text-ink px-2.5 py-1 rounded-md bg-white/5 border border-white/10">
+                      <div className="inline-flex items-center gap-1.5 mt-1 text-sm font-semibold text-ink px-2.5 py-1 rounded-md bg-ink/5 border border-ink/10">
                         <span className="text-accent">GPA:</span> {edu.gpa}
                       </div>
                     )}

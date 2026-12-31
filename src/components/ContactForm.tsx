@@ -95,18 +95,18 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-2 w-full rounded-lg bg-accent px-4 py-3 font-semibold text-white transition-all hover:bg-accent-bright active:scale-[0.99] disabled:opacity-50"
+        className="mt-2 w-full rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent transition-all hover:bg-accent-bright active:scale-[0.99] disabled:opacity-50"
       >
         {status === "sending" ? "Sending…" : "Send Message"}
       </button>
 
       {status === "success" && (
-        <p className="text-sm text-emerald-400">
+        <p className="text-sm text-success">
           ✓ Message sent — I&apos;ll get back to you soon.
         </p>
       )}
       {status === "error" && (
-        <p className="text-sm text-red-400">
+        <p className="text-sm text-danger">
           Something went wrong. Please try again or email me directly.
         </p>
       )}
